@@ -33,6 +33,15 @@ public class Health : MonoBehaviour
     }
     void Die()
     {
-        Destroy(gameObject);
+        Zombie zombie = GetComponent<Zombie>();
+
+        if (zombie != null)
+        {
+            zombie.Die();
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 }
