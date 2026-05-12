@@ -1,38 +1,54 @@
 using UnityEngine;
 using UnityEngine.UI;
+
 public class Health : MonoBehaviour
 {
     [SerializeField] private Image healthBarSprite;
     [SerializeField] private float reduceSpeed = 2;
     [SerializeField] float maxHealth = 100f;
+    [SerializeField] AudioClip hurtSound;
+    [SerializeField] AudioClip deathSound;
     float currentHealth;
     private float target = 1;
+    AudioSource audioSource;
+
     void Start()
     {
         currentHealth = maxHealth;
+        audioSource = GetComponent<AudioSource>();
     }
+
     void Update()
     {
-        if (healthBarSprite!= null)
+        if (healthBarSprite != null)
         {
-            healthBarSprite.fillAmount = Mathf.MoveTowards(healthBarSprite.fillAmount, 
-            target, 
+            healthBarSprite.fillAmount = Mathf.MoveTowards(healthBarSprite.fillAmount,
+            target,
             reduceSpeed * Time.deltaTime);
         }
     }
+
     public void TakeDamage(float amount)
     {
         currentHealth -= amount;
         target = currentHealth / maxHealth;
         healthBarSprite.fillAmount = Mathf.MoveTowards(healthBarSprite.fillAmount, target, reduceSpeed * Time.deltaTime);
         Debug.Log(gameObject.name + " health: " + currentHealth);
+
         if (currentHealth <= 0)
         {
             Die();
         }
+        else
+        {
+            if (hurtSound != null) audioSource.PlayOneShot(hurtSound);
+        }
     }
+
     void Die()
     {
+        if (deathSound != null)
+            AudioSource.PlayClipAtPoint(deathSound, transform.position);
         Destroy(gameObject);
     }
 }
