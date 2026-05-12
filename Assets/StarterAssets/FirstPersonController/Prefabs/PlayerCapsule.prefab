@@ -168,6 +168,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   damage: 25
+  shootSound: {fileID: 8300000, guid: 2b38990f8825dd548bce4485c4d0da31, type: 3}
+  maxAmmo: 30
+  reloadTime: 1.5
+  audioSource: {fileID: 0}
+  currentAmmo: 0
+  ammoText: {fileID: 0}
+  bulletRange: 100
+  fireRate: 0.5
+  muzzleFlash: {fileID: 0}
 --- !u!1 &4135013735270702863
 GameObject:
   m_ObjectHideFlags: 0
