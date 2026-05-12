@@ -9,16 +9,22 @@ public class Weapon : MonoBehaviour
     [SerializeField] AudioClip shootSound;
     [SerializeField] int maxAmmo = 30;
     [SerializeField] float reloadTime = 1.5f;
-    AudioSource audioSource;
+    public AudioSource audioSource;
     StarterAssetsInputs starterAssetsInputs;
     [SerializeField] int currentAmmo;
     private bool isReloading;
     [SerializeField] TextMeshProUGUI ammoText;
+    [SerializeField] float bulletRange = 100f;
+    [SerializeField] float fireRate = 0.5f;
+    [SerializeField] ParticleSystem muzzleFlash;
+    Animator animator;
+    float nextFireTime = 0f;
 
     void Awake()
     {
         starterAssetsInputs = GetComponentInParent<StarterAssetsInputs>();
-        audioSource = GetComponent<AudioSource>();
+        audioSource = gameObject.AddComponent<AudioSource>();
+        animator = GetComponent<Animator>();
     }
 
     void Start()
@@ -34,11 +40,15 @@ public class Weapon : MonoBehaviour
 
         if (starterAssetsInputs.shoot)
         {
-            Shoot();
-            starterAssetsInputs.ShootInput(false);
+            if (Time.time >= nextFireTime)
+            {
+                Shoot();
+                nextFireTime = Time.time + fireRate;
+                starterAssetsInputs.ShootInput(false);
+            }
         }
 
-        if (Keyboard.current.rKey.wasPressedThisFrame && currentAmmo < maxAmmo) 
+        if (Keyboard.current.rKey.wasPressedThisFrame && currentAmmo < maxAmmo)
         {
             Reload();
         }
@@ -46,34 +56,48 @@ public class Weapon : MonoBehaviour
 
     private void Shoot()
     {
+
+
         if (currentAmmo > 0)
         {
-            audioSource.PlayOneShot(shootSound);
+            if (muzzleFlash)
+            {
+                muzzleFlash.Play();
+            }
+
+            animator.SetTrigger("Shoot");
+            if (audioSource && shootSound)
+            {
+                Debug.Log("Playing shoot sound");
+                audioSource.PlayOneShot(shootSound);
+            }
             if (Physics.Raycast(
                 Camera.main.transform.position,
                 Camera.main.transform.forward,
                 out RaycastHit hit,
-                Mathf.Infinity))
+                bulletRange))
             {
                 // Apply dmg to enemy
                 Health health = hit.collider.GetComponent<Health>();
                 health?.TakeDamage(damage);
                 Debug.Log(hit.collider.name);
             }
-            currentAmmo --;
+            currentAmmo--;
             UpdateAmmoUI();
         }
-        else{
+        else
+        {
             // Reload automatically 
             Reload();
         }
     }
 
-    private void Reload() 
+    private void Reload()
     {
-        if (!isReloading && currentAmmo < maxAmmo) {
+        if (!isReloading && currentAmmo < maxAmmo)
+        {
             //Reload anim
-            
+
             isReloading = true;
 
             // play reload sound
@@ -82,14 +106,16 @@ public class Weapon : MonoBehaviour
         }
     }
 
-    private void FinishReloading() {
+    private void FinishReloading()
+    {
         currentAmmo = maxAmmo;
         isReloading = false;
         UpdateAmmoUI();
         // reset reload animation
     }
 
-    void UpdateAmmoUI() {
+    void UpdateAmmoUI()
+    {
         ammoText.text = currentAmmo + " / " + maxAmmo;
     }
 }
