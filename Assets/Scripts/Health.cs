@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using StarterAssets;
 
 public class Health : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class Health : MonoBehaviour
     [SerializeField] float maxHealth = 100f;
     [SerializeField] AudioClip hurtSound;
     [SerializeField] AudioClip deathSound;
+    [SerializeField] GameObject gameOverScreen;
     float currentHealth;
     private float target = 1;
     AudioSource audioSource;
@@ -49,9 +51,20 @@ public class Health : MonoBehaviour
     {
         Zombie zombie = GetComponent<Zombie>();
 
+        FirstPersonController player = GetComponent<FirstPersonController>();
+
         if (zombie != null)
         {
             zombie.Die();
+        }
+
+        if (player !=null)
+        {
+            if (gameOverScreen != null)
+            {
+                gameOverScreen.SetActive(true);
+            }
+            return;
         }
         else
         {

@@ -7,10 +7,12 @@ public class Zombie : MonoBehaviour
     FirstPersonController player;
     NavMeshAgent agent;
     Animator animator;
+    Health playerHealth;
 
     [SerializeField] float attackRange = 4.0f;
     [SerializeField] float resumeChaseRange = 5.0f;
     [SerializeField] float attackCooldown = 1.5f;
+    [SerializeField] float damage = 10;
 
     bool isAttacking = false;
     bool isRunning = false;
@@ -25,6 +27,7 @@ public class Zombie : MonoBehaviour
     void Start()
     {
         player = FindFirstObjectByType<FirstPersonController>();
+        playerHealth = player.GetComponent<Health>();
 
         if (agent != null)
         {
@@ -56,6 +59,8 @@ public class Zombie : MonoBehaviour
             else if (Time.time >= nextAttackTime)
             {
                 animator.Play("Z_Attack", 0, 0f);
+                playerHealth?.TakeDamage(damage);
+                Debug.Log("Zombie damaged player");
                 nextAttackTime = Time.time + attackCooldown;
             }
 
