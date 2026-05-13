@@ -38,14 +38,10 @@ public class Weapon : MonoBehaviour
         if (isReloading)
             return;
 
-        if (starterAssetsInputs.shoot)
+        if (Mouse.current.leftButton.isPressed && Time.time >= nextFireTime) // LEFT CLICK
         {
-            if (Time.time >= nextFireTime)
-            {
-                Shoot();
-                nextFireTime = Time.time + fireRate;
-                starterAssetsInputs.ShootInput(false);
-            }
+            Shoot();
+            nextFireTime = Time.time + fireRate;
         }
 
         if (Keyboard.current.rKey.wasPressedThisFrame && currentAmmo < maxAmmo)
