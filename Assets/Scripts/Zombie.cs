@@ -16,6 +16,7 @@ public class Zombie : MonoBehaviour
 
     bool isAttacking = false;
     bool isRunning = false;
+    bool isDead = false;
     float nextAttackTime = 0f;
  
     void Awake()
@@ -39,9 +40,13 @@ public class Zombie : MonoBehaviour
  
     void Update()
     {
+        if (isDead)
+        {
+            return;
+        }
         float distance = Vector3.Distance(transform.position, player.transform.position);
 
-        if (isAttacking)
+        if (isAttacking && !isDead)
         {
             FacePlayer();
 
@@ -108,6 +113,7 @@ public class Zombie : MonoBehaviour
 
     public void Die()
     {
+        isDead = true;
         agent.isStopped = true;
         agent.ResetPath();
 

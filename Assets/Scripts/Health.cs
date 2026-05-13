@@ -37,7 +37,10 @@ public class Health : MonoBehaviour
     {
         currentHealth -= amount;
         target = currentHealth / maxHealth;
-        healthBarSprite.fillAmount = Mathf.MoveTowards(healthBarSprite.fillAmount, target, reduceSpeed * Time.deltaTime);
+        if (healthBarSprite != null)
+        {
+            healthBarSprite.fillAmount = Mathf.MoveTowards(healthBarSprite.fillAmount, target, reduceSpeed * Time.deltaTime);
+        }
         UpdateHealthUI();
         Debug.Log(gameObject.name + " health: " + currentHealth);
 
@@ -55,7 +58,7 @@ public class Health : MonoBehaviour
     {
         if (HealthRemaining != null)
         {
-            HealthRemaining.text = "Health Remaining: " + Mathf.CeilToInt(currentHealth);
+            HealthRemaining.text = "HP: " + Mathf.CeilToInt(currentHealth) + " / " + Mathf.CeilToInt(maxHealth);
         }
     }
 
