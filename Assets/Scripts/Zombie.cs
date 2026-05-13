@@ -113,6 +113,6 @@ public class Zombie : MonoBehaviour
 
         animator.Play("Z_FallingBack", 0, 0f);
 
-        Destroy(gameObject, 0.5f);
+        Destroy(gameObject, 1.0f);
     }
 }
