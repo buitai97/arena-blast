@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using StarterAssets;
+using TMPro;
+using System;
 
 public class Health : MonoBehaviour
 {
@@ -9,6 +11,7 @@ public class Health : MonoBehaviour
     [SerializeField] float maxHealth = 100f;
     [SerializeField] AudioClip hurtSound;
     [SerializeField] AudioClip deathSound;
+    [SerializeField] TextMeshProUGUI HealthRemaining;
     [SerializeField] GameObject gameOverScreen;
     float currentHealth;
     private float target = 1;
@@ -34,7 +37,11 @@ public class Health : MonoBehaviour
     {
         currentHealth -= amount;
         target = currentHealth / maxHealth;
-        healthBarSprite.fillAmount = Mathf.MoveTowards(healthBarSprite.fillAmount, target, reduceSpeed * Time.deltaTime);
+        if (healthBarSprite != null)
+        {
+            healthBarSprite.fillAmount = Mathf.MoveTowards(healthBarSprite.fillAmount, target, reduceSpeed * Time.deltaTime);
+        }
+        UpdateHealthUI();
         Debug.Log(gameObject.name + " health: " + currentHealth);
 
         if (currentHealth <= 0)
@@ -47,6 +54,14 @@ public class Health : MonoBehaviour
         }
     }
 
+    void UpdateHealthUI()
+    {
+        if (HealthRemaining != null)
+        {
+            HealthRemaining.text = "HP: " + Mathf.CeilToInt(currentHealth) + " / " + Mathf.CeilToInt(maxHealth);
+        }
+    }
+
     void Die()
     {
         Zombie zombie = GetComponent<Zombie>();
@@ -56,6 +71,7 @@ public class Health : MonoBehaviour
         if (zombie != null)
         {
             zombie.Die();
+            return;
         }
 
         if (player !=null)
