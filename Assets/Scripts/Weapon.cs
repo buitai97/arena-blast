@@ -114,7 +114,6 @@ public class Weapon : MonoBehaviour
         // Random rotation for variation
         spawnedObject.transform.Rotate(Vector3.forward, Random.Range(0f, 360f));
 
-        // Parent (optional)
         if (bulletHoleContainer != null)
         {
             spawnedObject.transform.SetParent(bulletHoleContainer.transform);
@@ -127,22 +126,16 @@ public class Weapon : MonoBehaviour
     {
         if (!isReloading && currentAmmo < maxAmmo)
         {
-            //Reload anim
+            animator.SetTrigger("Reload");
 
             isReloading = true;
 
-            // play reload sound
+            // TODO: play reload sound
 
-            Invoke("FinishReloading", reloadTime);
+            currentAmmo = maxAmmo;
+            isReloading = false;
+            UpdateAmmoUI();
         }
-    }
-
-    private void FinishReloading()
-    {
-        currentAmmo = maxAmmo;
-        isReloading = false;
-        UpdateAmmoUI();
-        // reset reload animation
     }
 
     void UpdateAmmoUI()
