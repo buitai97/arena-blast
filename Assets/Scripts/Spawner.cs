@@ -43,7 +43,7 @@ public class Spawner : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("No NavMesh found near spawn point: " + spawnPoint.name);
+            //Debug.LogWarning("No NavMesh found near spawn point: " + spawnPoint.name);
         }
     }
 }

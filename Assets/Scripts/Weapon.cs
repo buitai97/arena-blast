@@ -65,7 +65,7 @@ public class Weapon : MonoBehaviour
             if (audioSource && shootSound)
             {
                 Debug.Log("Playing shoot sound");
-                audioSource.PlayOneShot(shootSound);
+                audioSource.PlayOneShot(shootSound, 0.1f);
             }
             if (Physics.Raycast(
                 Camera.main.transform.position,
