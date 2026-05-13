@@ -69,7 +69,8 @@ public class Weapon : MonoBehaviour
             animator.SetTrigger("Shoot");
             if (audioSource && shootSound)
             {
-                audioSource.PlayOneShot(shootSound);
+                Debug.Log("Playing shoot sound");
+                audioSource.PlayOneShot(shootSound, 0.1f);
             }
             Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
             if (Physics.Raycast(

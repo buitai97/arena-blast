@@ -1867,7 +1867,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   healthBarSprite: {fileID: 0}
   reduceSpeed: 2
-  maxHealth: 20
+  maxHealth: 30
   hurtSound: {fileID: 0}
   deathSound: {fileID: 0}
   HealthRemaining: {fileID: 0}
