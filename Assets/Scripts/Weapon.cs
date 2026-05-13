@@ -85,11 +85,15 @@ public class Weapon : MonoBehaviour
 
                 // Apply dmg to enemy
                 Health health = hit.collider.GetComponent<Health>();
-                health?.TakeDamage(damage);
-
-                Debug.Log(hit.collider.name);
-                currentRay = ray;
-                currentHit = hit;
+                if (health != null)
+                {
+                    FirstPersonController player = hit.collider.GetComponent<FirstPersonController>();
+                    if (player == null)
+                    {
+                        health?.TakeDamage(damage);
+                        Debug.Log(hit.collider.name);
+                    }
+                }
             }
             currentAmmo--;
             UpdateAmmoUI();
