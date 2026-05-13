@@ -17,7 +17,12 @@ public class Weapon : MonoBehaviour
     [SerializeField] float bulletRange = 100f;
     [SerializeField] float fireRate = 0.5f;
     [SerializeField] ParticleSystem muzzleFlash;
+    [SerializeField] GameObject bulletHolePrefab;
+    [SerializeField] Transform bulletHoleContainer;
+    [SerializeField] float destroyDelay = 10f;
     Animator animator;
+    Ray currentRay;
+    RaycastHit currentHit;
     float nextFireTime = 0f;
 
     void Awake()
@@ -38,7 +43,7 @@ public class Weapon : MonoBehaviour
         if (isReloading)
             return;
 
-        if (Mouse.current.leftButton.isPressed && Time.time >= nextFireTime) // LEFT CLICK
+        if (Mouse.current.leftButton.isPressed && Time.time >= nextFireTime)
         {
             Shoot();
             nextFireTime = Time.time + fireRate;
@@ -64,19 +69,27 @@ public class Weapon : MonoBehaviour
             animator.SetTrigger("Shoot");
             if (audioSource && shootSound)
             {
-                Debug.Log("Playing shoot sound");
                 audioSource.PlayOneShot(shootSound);
             }
+            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
             if (Physics.Raycast(
                 Camera.main.transform.position,
                 Camera.main.transform.forward,
                 out RaycastHit hit,
                 bulletRange))
             {
+                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Environment"))
+                {
+                    SpawnBulletHole(hit, ray);
+                }
+
                 // Apply dmg to enemy
                 Health health = hit.collider.GetComponent<Health>();
                 health?.TakeDamage(damage);
+
                 Debug.Log(hit.collider.name);
+                currentRay = ray;
+                currentHit = hit;
             }
             currentAmmo--;
             UpdateAmmoUI();
@@ -86,6 +99,28 @@ public class Weapon : MonoBehaviour
             // Reload automatically 
             Reload();
         }
+    }
+
+    void SpawnBulletHole(RaycastHit hit, Ray ray)
+    {
+
+        Vector3 spawnPosition = hit.point + hit.normal * 0.02f;
+
+        // Make the bullet hole face the surface
+        Quaternion targetRotation = Quaternion.LookRotation(-hit.normal);
+
+        GameObject spawnedObject = Instantiate(bulletHolePrefab, spawnPosition, targetRotation);
+
+        // Random rotation for variation
+        spawnedObject.transform.Rotate(Vector3.forward, Random.Range(0f, 360f));
+
+        // Parent (optional)
+        if (bulletHoleContainer != null)
+        {
+            spawnedObject.transform.SetParent(bulletHoleContainer.transform);
+        }
+
+        Destroy(spawnedObject, destroyDelay);
     }
 
     private void Reload()
