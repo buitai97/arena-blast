@@ -102,7 +102,8 @@ public class Weapon : MonoBehaviour
         else
         {
             // Reload automatically 
-            Reload();
+            Debug.Log("Out of ammo! Press R to reload.");
+            return;
         }
     }
 
@@ -131,16 +132,25 @@ public class Weapon : MonoBehaviour
     {
         if (!isReloading && currentAmmo < maxAmmo)
         {
-            animator.SetTrigger("Reload");
 
             isReloading = true;
 
+            if (animator != null)
+            {
+                animator.SetTrigger("Reload");
+            }
+
             // TODO: play reload sound
 
-            currentAmmo = maxAmmo;
-            isReloading = false;
-            UpdateAmmoUI();
+            Invoke("ReloadDone", reloadTime);
         }
+    }
+
+    private void ReloadDone()
+    {
+        currentAmmo = maxAmmo;
+        isReloading = false;
+        UpdateAmmoUI();
     }
 
     void UpdateAmmoUI()
