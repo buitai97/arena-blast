@@ -50,7 +50,14 @@ public class Health : MonoBehaviour
         }
         else
         {
-            if (hurtSound != null) audioSource.PlayOneShot(hurtSound);
+            if (hurtSound != null) 
+            {
+                audioSource.PlayOneShot(hurtSound);
+            }
+            else
+            {
+                return;
+            }
         }
     }
 
