@@ -10,17 +10,14 @@ You play as a lone survivor who crash-lands on a hostile island overrun with ene
 
 **Survive until relief arrives.**
 
-The longer you last, the tougher the enemies become.
-
 ---
 
 ## 🎮 Gameplay
 
 * 🔫 **Sharpshooting Mechanics** – Aim carefully and make every shot count.
 * 🌴 **Hostile Island Environment** – Navigate terrain filled with danger.
-* 👾 **Waves of Enemies** – Face increasingly difficult enemy encounters.
 * ⏳ **Survival Objective** – Stay alive until rescue reaches you.
-* 📦 **Resource Management** – Conserve ammo and health supplies.
+* 📦 **Resource Management** – Conserve ammo, reloading with fast enemies is a problem!
 
 ---
 
@@ -32,17 +29,16 @@ The longer you last, the tougher the enemies become.
 | Aim      | Mouse             |
 | Shoot    | Left Click        |
 | Reload   | R                 |
-| Interact | E                 |
-| Pause    | ESC               |
+| Switch   | C                 |
 
 ---
 
 ## 🧱 Features
 
-* Dynamic enemy AI
+* Fast enemies
 * Progressive difficulty system
 * Immersive island setting
-* Score tracking based on survival time and accuracy
+* Survive as long as you can!
 
 ---
 
@@ -85,11 +81,7 @@ cd sharpshooting-survival
 
 ## 🏆 Objective
 
-Survive as long as possible until rescue arrives. Your final score is determined by:
-
-* Time survived
-* Accuracy
-* Enemies defeated
+Survive as long as possible until rescue arrives.
 
 ---
 
@@ -99,6 +91,8 @@ Survive as long as possible until rescue arrives. Your final score is determined
 * Weapon upgrades
 * New enemy types
 * Larger maps
+* RPG system
+* More enemy spawns
 
 ---
 
@@ -118,5 +112,11 @@ Created by
 ---
 
 ## 💡 Notes
+
+Outside Assets: 
+https://assetstore.unity.com/packages/3d/environments/military-free-low-poly-3d-models-pack-260358
+https://assetstore.unity.com/packages/3d/characters/humanoids/zombie-30232
+
+AI assistance was used to debug and help with scripting.
 
 Stay sharp. Stay alive. Help is coming… eventually.
