@@ -103,7 +103,8 @@ public class Weapon : MonoBehaviour
         else
         {
             // Reload automatically 
-            Reload();
+            Debug.Log("Out of ammo! Press R to reload.");
+            return;
         }
     }
 
@@ -147,6 +148,13 @@ public class Weapon : MonoBehaviour
         currentAmmo = maxAmmo;
         isReloading = false;
 
+        UpdateAmmoUI();
+    }
+
+    private void ReloadDone()
+    {
+        currentAmmo = maxAmmo;
+        isReloading = false;
         UpdateAmmoUI();
     }
 
