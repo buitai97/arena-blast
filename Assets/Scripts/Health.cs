@@ -76,10 +76,7 @@ public class Health : MonoBehaviour
 
         if (player !=null)
         {
-            if (gameOverScreen != null)
-            {
-                gameOverScreen.SetActive(true);
-            }
+            gameOverScreen?.SetActive(true);
             return;
         }
         else
