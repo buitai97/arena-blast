@@ -63,7 +63,7 @@ The longer you last, the tougher the enemies become.
 
 ````bash
 # Clone the repository
-git clone https://github.com/yourusername/sharpshooting-survival.git
+git clone https://github.com/taibuix/arena-blast
 
 # Open the project in Unity Hub
 # Click "Open" and select the project folder
@@ -71,7 +71,7 @@ git clone https://github.com/yourusername/sharpshooting-survival.git
 # Press Play inside the Unity Editor to run the game
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/sharpshooting-survival.git
+git clone https://github.com/taibuix/arena-blast
 
 # Navigate to the project folder
 cd sharpshooting-survival
