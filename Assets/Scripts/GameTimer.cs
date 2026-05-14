@@ -43,7 +43,7 @@ public class GameTimer : MonoBehaviour
 
         int minutes = Mathf.FloorToInt(timeRemaining / 60);
         int seconds = Mathf.FloorToInt(timeRemaining % 60);
-        timerText.text = string.Format("{0:0}:{1:00}", minutes, seconds);
+        timerText.text = string.Format("Time Remaining {0:0}:{1:00}", minutes, seconds);
     }
 
     void TriggerGameOver()
