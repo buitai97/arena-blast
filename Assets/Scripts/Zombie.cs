@@ -113,6 +113,7 @@ public class Zombie : MonoBehaviour
 
     public void Die()
     {
+        GetComponent<Collider>().enabled = false; 
         isDead = true;
         agent.isStopped = true;
         agent.ResetPath();
