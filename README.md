@@ -112,6 +112,8 @@ This project is licensed under the MIT License.
 
 Created by
  - Tai Bui
+ - Brian Nguyen
+ - Justin Fok
 
 ---
 
