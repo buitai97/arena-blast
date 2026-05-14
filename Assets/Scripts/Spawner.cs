@@ -37,13 +37,13 @@ public class Spawner : MonoBehaviour
 
         UnityEngine.AI.NavMeshHit hit;
 
-        if (UnityEngine.AI.NavMesh.SamplePosition(spawnPoint.position, out hit, 10f, UnityEngine.AI.NavMesh.AllAreas))
+        if (UnityEngine.AI.NavMesh.SamplePosition(spawnPoint.position, out hit, 25f, UnityEngine.AI.NavMesh.AllAreas))
         {
             Instantiate(zombiePrefab, hit.position, spawnPoint.rotation);
         }
         else
         {
-            //Debug.LogWarning("No NavMesh found near spawn point: " + spawnPoint.name);
+            Debug.LogWarning("No NavMesh found near spawn point: " + spawnPoint.name);
         }
     }
 }
