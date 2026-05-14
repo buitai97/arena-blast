@@ -2,6 +2,7 @@ using UnityEngine;
 using StarterAssets;
 using UnityEngine.InputSystem;
 using TMPro;
+using System.Collections;
 
 public class Weapon : MonoBehaviour
 {
@@ -132,18 +133,22 @@ public class Weapon : MonoBehaviour
     {
         if (!isReloading && currentAmmo < maxAmmo)
         {
-
-            isReloading = true;
-
-            if (animator != null)
-            {
-                animator.SetTrigger("Reload");
-            }
-
-            // TODO: play reload sound
-
-            Invoke("ReloadDone", reloadTime);
+            StartCoroutine(ReloadCoroutine());
         }
+    }
+
+    IEnumerator ReloadCoroutine()
+    {
+        isReloading = true;
+
+        animator.SetTrigger("Reload");
+
+        yield return new WaitForSeconds(reloadTime);
+
+        currentAmmo = maxAmmo;
+        isReloading = false;
+
+        UpdateAmmoUI();
     }
 
     private void ReloadDone()
