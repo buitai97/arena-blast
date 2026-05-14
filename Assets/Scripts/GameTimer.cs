@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class GameTimer : MonoBehaviour
 {
@@ -33,7 +34,7 @@ public class GameTimer : MonoBehaviour
             timeRemaining = 0;
             timerRunning = false;
             Debug.Log("[GameTimer] Time's up! Triggering game over.");
-            TriggerGameOver();
+            TriggerWin();
         }
     }
 
@@ -46,16 +47,13 @@ public class GameTimer : MonoBehaviour
         timerText.text = string.Format("Time Remaining {0:0}:{1:00}", minutes, seconds);
     }
 
-    void TriggerGameOver()
+    void TriggerWin()
     {
-        Time.timeScale = 0f;
+        Time.timeScale = 1f;
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        if (gameOverScreen != null)
-            gameOverScreen.SetActive(true);
-        else
-            Debug.LogWarning("[GameTimer] No game over screen assigned!");
+        SceneManager.LoadScene("Win");
     }
 }

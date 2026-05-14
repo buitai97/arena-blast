@@ -83,7 +83,11 @@ public class Health : MonoBehaviour
 
         if (player !=null)
         {
-            gameOverScreen?.SetActive(true);
+            Time.timeScale = 1f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            UnityEngine.SceneManagement.SceneManager.LoadScene("GameOver");
             return;
         }
         else
